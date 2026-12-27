@@ -1,0 +1,28 @@
+# Secrets - NEVER commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials*.json
+
+# Contains the target company name (per CLAUDE.md: name allowed only in the
+# final positioning doc if requested, never in the repo itself)
+SPEC.md
+
+# n8n local data (may contain credentials in encrypted form + encryption key)
+n8n_data/
+.n8n/
+
+# Runtime / OS / editor
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+*.log
+
+# Raw run outputs that may contain API responses (keep only the summary CSV)
+results/raw/
