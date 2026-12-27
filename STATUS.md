@@ -335,8 +335,22 @@ reading the n8n canvas node-by-node:
   the dashboard), plus a pre-recording checklist (no secrets/credential screens visible).
 - **`GEMINI_SYNC.md`:** final pass - progress marked complete for all 5 phases, security-check
   section expanded with the Phase 5 audit findings above.
-- Not done in this phase (manual, owner's to do): `git init`, the actual push to Git/GitHub, and
-  recording the real demo video from `DEMO_SCRIPT.md`.
+
+## Post-Phase-5 Manual Steps (done 2026-12-27, same day)
+- `git init`, initial commit, and push to a new private GitHub repo
+  (`eliranbm87/governed-rfp-triage`) - all done. Verified `.env` and `SPEC.md` never appeared in
+  `git status` at any point (both correctly ignored before the first commit).
+- **Owner decision:** `GEMINI_SYNC.md` is a personal sync file, not a project deliverable meant
+  for Git - added to `.gitignore` after the first push and removed from tracking (`git rm
+  --cached`). It still exists locally and Claude still updates it each phase; it simply no longer
+  leaves the machine. (One push conflict occurred because the owner also deleted the file directly
+  on GitHub's web UI at the same time - resolved with a clean `git pull`/merge, no data lost.)
+- **Not done, and not planned:** no demo video will be pre-recorded. Owner will present the
+  `DEMO_SCRIPT.md` flow live at the interview instead.
+- Repo content as of this push: `.env.example`, `.gitignore`, `CLAUDE.md`, `DEMO_SCRIPT.md`,
+  `ONE_PAGER.md`, `STATUS.md`, `data/`, `docker-compose.yml`, `knowledge_base/`, `results/`,
+  `scripts/`, `workflow/`, `.vscode/settings.json`. Not in Git: `.env`, `SPEC.md`,
+  `GEMINI_SYNC.md`, `n8n_data/`.
 
 ## Open Notes
 - Windows gotcha: `~/.claude.json` can hold two project keys that differ only in drive-letter case (`C:/` vs `c:/`). The CLI wrote the MCP server under `C:/`, the VS Code extension reads `c:/`, so the panel showed no servers. Fix: add the server from the VS Code MCP panel.
