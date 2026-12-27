@@ -304,6 +304,16 @@ reading the n8n canvas node-by-node:
   dashboard + deck, with the live chat as an optional "proof it really runs" fallback.
 
 ## Future Extensions (discussed, out of current POC scope)
+- **Customer-facing wording pass (Stage E).** Today, Stage C's `draft_answer` is a verified but
+  internally-styled draft - correct and cited, not necessarily phrased the way it would go out to
+  a customer. A real rollout should add one more step, strictly *after* citation verification: a
+  cheap model rewrites only tone/structure of the already-verified answer, explicitly forbidden
+  from adding any fact not already in the verified draft. Kept as a separate step (not merged into
+  Stage C's prompt) on purpose - a single prompt asked to be both "exact" and "well-phrased" tends
+  to drift from the source while optimizing for flow, which is exactly the failure mode this
+  project's grounding design exists to prevent. A cheap model is enough for this step (restyling
+  already-correct text is not a reasoning task), so it adds negligible cost. Still produces a
+  draft, not an auto-sent reply - a human still approves before it reaches a customer.
 - **Multi-question document reassembly.** The current log (Notion) treats every question as an
   independent row with its own owner and status. There is no component that groups rows back
   together by their source submission (e.g. "RFP X") and detects when every row tied to that
