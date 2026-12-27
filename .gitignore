@@ -11,6 +11,9 @@ credentials*.json
 # final positioning doc if requested, never in the repo itself)
 SPEC.md
 
+# Personal/private sync file, not meant to leave the owner's machine
+GEMINI_SYNC.md
+
 # n8n local data (may contain credentials in encrypted form + encryption key)
 n8n_data/
 .n8n/
